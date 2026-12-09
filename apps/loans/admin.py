@@ -7,7 +7,7 @@ from django.utils.safestring import mark_safe
 from unfold.admin import TabularInline
 from djmoney.money import Money
 from unfold.contrib.filters.admin import (
-    ChoicesDropdownFilter, RelatedDropdownFilter)
+    ChoicesDropdownFilter, RangeNumericFilter, RelatedDropdownFilter)
 from apps.core.admin import TenantModelAdmin
 from apps.core.forms import TenantUniqueAdminForm
 from apps.core.filters import (
@@ -96,6 +96,7 @@ class LoanAdmin(TenantModelAdmin):
         ('status', ChoicesDropdownFilter),
         ('rate_type', ChoicesDropdownFilter),
         ('branch', RelatedDropdownFilter),
+        ('principal', RangeNumericFilter),
         ('start_date', FlatpickrRangeDateFilter),
         ('maturity_date', FlatpickrRangeDateFilter),
     )
